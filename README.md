@@ -35,7 +35,6 @@ Before using AI features in JARVIS, complete the setup steps below in order.
 
 Ollama manages models locally (or through cloud-enabled models supported by your Ollama setup). Open a terminal or command prompt and pull a model that fits your hardware and workload:
 
-```bash
-# Example: lightweight local model for fast everyday responses and basic web tasks
-ollama pull qwen3.5:4b
-<img width="407" height="230" alt="Snímek obrazovky 2026-11-28 184213" src="https://github.com/user-attachments/assets/829ca5af-f473-4461-ae38-171d33c7e86c" />
+<img width="407" height="230" alt="Snímek obrazovky 2026-11-28 184213" src="https://github.com/user-attachments/assets/40908c6a-422e-4d07-ab00-8ceda56e8a80" />
+
+
