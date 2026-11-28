@@ -1,4 +1,4 @@
-<img width="407" height="230" alt="Snímek obrazovky 2026-11-28 184213" src="https://github.com/user-attachments/assets/829ca5af-f473-4461-ae38-171d33c7e86c" />
+
 # JARVIS
 
 **JARVIS** is a browser-like application designed for understanding web pages, navigating sites, and automating browser tasks using models powered by **Ollama**. Instead of treating AI as a separate chat window detached from what you see on screen, JARVIS focuses on working directly with web content, page elements, and browser workflows.
@@ -38,3 +38,4 @@ Ollama manages models locally (or through cloud-enabled models supported by your
 ```bash
 # Example: lightweight local model for fast everyday responses and basic web tasks
 ollama pull qwen3.5:4b
+<img width="407" height="230" alt="Snímek obrazovky 2026-11-28 184213" src="https://github.com/user-attachments/assets/829ca5af-f473-4461-ae38-171d33c7e86c" />
