@@ -1,41 +1,33 @@
+# Jarvis Browser 1.1
 
-# JARVIS
+Maintenance release based on the stable 1.0 installer. This release adds no browser features. It tidies the assistant side panel, makes active downloads easier to notice, and fixes opening completed downloads from the top of the downloads list.
 
-**JARVIS** is a browser-like application designed for understanding web pages, navigating sites, and automating browser tasks using models powered by **Ollama**. Instead of treating AI as a separate chat window detached from what you see on screen, JARVIS focuses on working directly with web content, page elements, and browser workflows.
+## Release 1.1
 
----
+- **Side panel:** clearer spacing, steadier sizing and improved scrolling when the window is resized.
+- **Tabs:** the new-tab button stays beside the last tab; tabs narrow as the strip fills, then scroll together with the plus button when there is no room left.
+- **Download feedback:** visible progress animation also appears when the server has not yet reported a file size.
+- **Completed downloads:** the newest item appears first; clicking its filename or **Open** opens the downloaded file. Errors from Windows are shown instead of being silently ignored.
+- **Stability:** download paths are checked before opening, and stale or incomplete entries produce a clear message.
 
-## Important Notice: Ollama Is Not Included
+## Run
 
-> **Ollama is not bundled with, redistributed in, or included as part of JARVIS.**
+Run `JarvisBrowser-1.1.0-Setup.exe` and launch **Jarvis Browser** from Start. The installer bundles Electron and Chromium; Node.js is not needed on the target computer. Ollama remains an optional, separately installed local service for the assistant.
 
-Because I do not hold distribution or licensing rights to bundle **Ollama** with this project, you must obtain, install, and configure Ollama separately on your own computer. JARVIS acts as the client/interface that connects to an already installed and running Ollama instance—it does not ship with Ollama binaries or pre-downloaded models.
+## Build from source
 
----
+Requires Windows, Node.js and npm.
 
-## How It Works (Architecture Overview)
+```powershell
+npm install
+npm run dist
+```
 
-1. **Browser & Web Layer:** Handles loading pages, inspecting page structure/content, and executing browser actions or workflows.
-2. **Ollama Backend (External):** Runs independently on your machine (or a reachable host/cloud endpoint configured in Ollama) and executes the selected language or multimodal model.
-3. **JARVIS Settings Integration:** Connects JARVIS to your Ollama server address and lets you choose which model to use for web tasks.
+The installer is written to `release/`. This project does not have a trusted code-signing certificate; Windows may still show a publisher or reputation warning for the installer.
 
----
+## Project structure
 
-## Prerequisites & Setup
-
-Before using AI features in JARVIS, complete the setup steps below in order.
-
-### 1. Download and Install Ollama
-
-1. Go to the official **Ollama** website and download the installer for your operating system.
-2. Run the installer and finish the initial setup on your machine.
-3. Verify that Ollama can start and run properly outside of JARVIS.
-
-### 2. Download (Pull) a Model in Ollama
-
-Ollama manages models locally (or through cloud-enabled models supported by your Ollama setup). Open a terminal or command prompt and pull a model that fits your hardware and workload:
-
-<img width="431" height="339" alt="Snímek obrazovky 2026-11-29 094725" src="https://github.com/user-attachments/assets/7abb7ad8-c2d4-4f2f-845a-280bb8f146a5" />
-
-
-
+- `src/main.cjs` — Electron main process, browser tabs, download handling and IPC.
+- `src/preload.cjs` — limited renderer API exposed through `contextBridge`.
+- `src/app.js`, `src/index.html`, `src/style.css` — browser chrome and assistant panel.
+- `build/installer.nsh` — per-user browser registration and uninstaller cleanup.

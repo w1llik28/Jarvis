@@ -1,0 +1,10 @@
+{
+  "name": "jarvis-browser",
+  "version": "1.0.0",
+  "description": "Windows browser with a local Ollama assistant",
+  "main": "src/main.cjs",
+  "private": true,
+  "dependencies": {
+    "extract-zip": "^2.0.1"
+  }
+}

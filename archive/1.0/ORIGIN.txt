@@ -1,0 +1,1 @@
+Original 1.0 application files recovered from the supplied JarvisBrowser-Setup.exe. The supplied installer matched the archived 1.0 installer byte-for-byte. This folder preserves the 1.0 package manifest and five application source files for reference.
