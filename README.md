@@ -31,3 +31,7 @@ The installer is written to `release/`. This project does not have a trusted cod
 - `src/preload.cjs` — limited renderer API exposed through `contextBridge`.
 - `src/app.js`, `src/index.html`, `src/style.css` — browser chrome and assistant panel.
 - `build/installer.nsh` — per-user browser registration and uninstaller cleanup.
+
+## Source backup
+
+The repository includes the buildable 1.1 project and the recovered 1.0 source files under `archive/1.0/`. A ready-to-save snapshot is available as [JarvisBrowser-1.1.0-source.zip](archives/JarvisBrowser-1.1.0-source.zip). It omits generated dependencies and caches; run `npm install` before building.
